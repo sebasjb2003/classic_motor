@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-footer',
-  styleUrl: './footer.scss',
+  imports: [],
   templateUrl: './footer.html',
+  styleUrl: './footer.scss',
 })
-export class Footer {}
+export class Footer {
+  anio = new Date().getFullYear();
+}
+
