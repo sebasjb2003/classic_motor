@@ -1,0 +1,68 @@
+// TOKENS DE DISEÑO - I Rally Classic Motor
+// Se definen colores, fuentes y espaciados.
+
+// ---------- Paleta cromática ----------
+// Verde carreras (British Racing Green): color principal de marca
+$color-green: #004225;
+$color-green-dark: #002a17;
+$color-green-light: #1f6b47;
+
+// Burdeos: color de acento (botones principales, enlaces activos)
+$color-burgundy: #6d1a2a;
+$color-burgundy-dark: #4a1019;
+
+// Cuero: tonos cálidos para fondos secundarios y detalles
+$color-leather: #8b5a2b;
+$color-leather-light: #c49a6c;
+
+// Cromo: bordes, separadores y detalles metálicos
+$color-chrome: #c0c5cc;
+$color-chrome-dark: #6b7280;
+
+// Neutros
+$color-cream: #f5efe3; // fondo general, papel antiguo
+$color-ink: #1c1a17; // texto principal
+$color-white: #ffffff;
+
+// Estados y formularios
+$color-gold: #e8b923; // indicador de foco
+$color-error: #a4161a;
+$color-success: #2d6a4f;
+
+// ---------- Tipografía ----------
+$font-heading: 'Playfair Display', Georgia, serif; // títulos: elegante, de época
+$font-body: 'Source Sans 3', 'Segoe UI', Arial, sans-serif; // texto: legible, técnico
+
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.5rem; // 24px
+$font-size-2xl: 2rem; // 32px
+$font-size-3xl: 2.75rem; // 44px
+
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+
+$line-height-base: 1.6;
+$line-height-heading: 1.2;
+
+// ---------- Espaciados (escala basada en 1rem = 16px) ----------
+$space-xs: 0.25rem; // 4px
+$space-sm: 0.5rem; // 8px
+$space-md: 1rem; // 16px
+$space-lg: 1.5rem; // 24px
+$space-xl: 2rem; // 32px
+$space-2xl: 3rem; // 48px
+$space-3xl: 4.5rem; // 72px
+
+// ---------- Puntos de ruptura (mobile-first) ----------
+$bp-mobile: 375px;
+$bp-tablet: 768px;
+$bp-desktop: 1440px;
+
+// ---------- Otros ----------
+$container-max-width: 1200px;
+$radius-sm: 4px;
+$radius-md: 8px;
+$shadow-card: 0 2px 8px rgba($color-ink, 0.15);
+$transition-base: 0.2s ease-in-out;

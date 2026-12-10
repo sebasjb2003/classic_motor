@@ -1,0 +1,27 @@
+
+// MIXINS - Media queries mobile-first
+// Los estilos sin media query son los de móvil. Cada mixin
+// añade estilos A PARTIR de un ancho (min-width).
+
+@use 'variables' as *;
+
+//375px (móvil estándar)
+@mixin from-mobile {
+  @media (min-width: $bp-mobile) {
+    @content;
+  }
+}
+
+//768px (tablet)
+@mixin from-tablet {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+//1440px (escritorio)
+@mixin from-desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
