@@ -1,0 +1,42 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" routerLink="/" (click)="cerrarMenu()">
+      I Rally <span class="header__logo-accent">Classic Motor</span>
+    </a>
+
+    <!-- Botón hamburguesa: solo visible en móvil -->
+    <button
+      class="header__toggle"
+      type="button"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuAbierto()"
+      (click)="alternarMenu()"
+    >
+      <span class="visually-hidden">{{ menuAbierto() ? 'Cerrar menú' : 'Abrir menú' }}</span>
+      <span class="header__toggle-icon" aria-hidden="true">{{ menuAbierto() ? '✕' : '☰' }}</span>
+    </button>
+
+    <nav
+      id="menu-principal"
+      class="nav"
+      [class.nav--open]="menuAbierto()"
+      aria-label="Menú principal"
+    >
+      <ul class="nav__list">
+        @for (enlace of enlaces; track enlace.ruta) {
+          <li class="nav__item">
+            <a
+              class="nav__link"
+              [routerLink]="enlace.ruta"
+              routerLinkActive="nav__link--active"
+              [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }"
+              (click)="cerrarMenu()"
+            >
+              {{ enlace.texto }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

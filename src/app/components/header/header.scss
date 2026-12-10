@@ -1,0 +1,106 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ---------- Bloque: header ----------
+.header {
+  background-color: $color-green;
+  border-bottom: 4px solid $color-chrome;
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $space-md;
+
+  @include from-tablet {
+    flex-wrap: nowrap;
+    padding: $space-md $space-xl;
+  }
+}
+
+.header__logo {
+  font-family: $font-heading;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-cream;
+  text-decoration: none;
+}
+
+.header__logo-accent {
+  color: $color-leather-light;
+}
+
+.header__toggle {
+  padding: $space-xs $space-sm;
+  font-size: $font-size-xl;
+  line-height: 1;
+  color: $color-cream;
+  background: none;
+  border: 2px solid $color-chrome;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  // En tablet y escritorio el menú siempre se ve: el botón sobra
+  @include from-tablet {
+    display: none;
+  }
+}
+
+// ---------- Bloque: nav ----------
+// Móvil: oculto por defecto, ocupa toda la fila al abrirse
+.nav {
+  display: none;
+  width: 100%;
+
+  @include from-tablet {
+    display: block;
+    width: auto;
+  }
+}
+
+// Modificador: menú desplegado (solo tiene efecto en móvil)
+.nav--open {
+  display: block;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  margin: $space-md 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include from-tablet {
+    flex-direction: row;
+    gap: $space-md;
+    margin: 0;
+  }
+
+  @include from-desktop {
+    gap: $space-lg;
+  }
+}
+
+.nav__link {
+  display: block;
+  padding: $space-sm;
+  color: $color-cream;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color $transition-base, color $transition-base;
+
+  &:hover {
+    color: $color-leather-light;
+  }
+}
+
+// Modificador: enlace de la página actual
+.nav__link--active {
+  color: $color-leather-light;
+  border-bottom-color: $color-leather-light;
+}
