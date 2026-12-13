@@ -1,0 +1,61 @@
+// ORNAMENTOS - detalles decorativos de época, globales
+// Bloque "encabezado": antetítulo + título + adorno cromado con un rombo.
+// Uso: <header class="encabezado"> dentro de cada section.
+
+@use 'variables' as *;
+
+// ---------- Bloque: encabezado ----------
+.encabezado {
+  margin-bottom: $space-xl;
+  text-align: center;
+}
+
+// Modificador: alineado a la izquierda (cabeceras de página)
+.encabezado--izquierda {
+  text-align: left;
+}
+
+.encabezado__antetitulo {
+  margin-bottom: $space-xs;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $color-leather;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+.encabezado__titulo {
+  margin: 0;
+}
+
+// Línea que se difumina hacia los lados con un rombo en el centro
+.encabezado__adorno {
+  position: relative;
+  display: block;
+  width: 12rem;
+  height: 2px;
+  margin: $space-md auto 0;
+  background: linear-gradient(90deg, transparent, $color-leather, transparent);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: $color-leather;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+
+// En la versión izquierda la línea arranca pegada al texto
+.encabezado--izquierda .encabezado__adorno {
+  margin-left: 0;
+  background: linear-gradient(90deg, $color-leather, transparent);
+
+  &::after {
+    left: 0;
+    transform: translate(0, -50%) rotate(45deg);
+  }
+}

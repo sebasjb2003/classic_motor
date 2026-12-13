@@ -18,6 +18,9 @@ body {
   line-height: $line-height-base;
   color: $color-ink;
   background-color: $color-cream;
+  // Textura de papel: una rejilla de puntos casi invisible
+  background-image: radial-gradient(rgba($color-leather, 0.08) 1px, transparent 1px);
+  background-size: 6px 6px;
 }
 
 // ---------- Tipografía ----------
@@ -28,6 +31,7 @@ h4 {
   margin: 0 0 $space-md;
   font-family: $font-heading;
   line-height: $line-height-heading;
+  letter-spacing: 0.01em;
   color: $color-green;
 }
 
