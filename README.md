@@ -30,6 +30,8 @@ Trabajo evaluable DIW-T1 (DAW · Joyfe).
 ## Uso de herramientas de apoyo e IA
 
 - **Herramientas consultadas:** Claude Code (modelo Claude Opus 5.5, de Anthropic) como asistente de programación y validación.
+    Declaro que los estilos utilizados en este proyecto han sido apoyados con la ayuda de Anthropic y validados por mí, paso por paso.
+    El diseño de la página, con la ayuda de Stitch, herramienta de Google para llevar a cabo de la mejor manera el proyecto.
 - **Áreas donde la herramienta me ayudó:**
   - Estilos base (`_base.scss`), botones (`_botones.scss`), formularios (`_formularios.scss`) y mixin de contenedor.
   - Mock JSON de vehículos, interfaz `Vehiculo` y `VehiculosService`.
@@ -43,16 +45,9 @@ Trabajo evaluable DIW-T1 (DAW · Joyfe).
   - Revisión visual de todas las páginas a 375px, 768px y 1440px.
   - Revisión del código de cada commit para poder explicarlo y modificarlo.
 
-Declaro que los estilos utilizados en este proyecto han sido apoyados con la ayuda de Anthropic y validados por mí, paso por paso.
-El diseño de la página, con la ayuda de Stitch, herramienta de Google para llevar a cabo de la mejor manera el proyecto.
-
 ## Créditos
 
-El mapa del punto de encuentro es de © colaboradores de OpenStreetMap.
+El mapa del punto de encuentro es de OpenStreetMap.
 El mapa de etapas se ha desarrollado con la tecnología de Claude Code
 
 Los mapas usan la librería [Leaflet](https://leafletjs.com/) y los datos de © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright). El trazado por carretera de la ruta se calculó con [OSRM](https://project-osrm.org/).
-
-## Cláusula
-
-> «El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
