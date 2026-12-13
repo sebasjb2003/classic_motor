@@ -11,7 +11,7 @@
     "historial": "Ganador de la Targa Florio en 1926. Restaurado con piezas originales y en manos de la misma familia desde 1958.",
     "destacado": true,
     "imagen": "images/vehiculos/bugatti-type-35.svg",
-    "alt": "Ilustración de perfil del Bugatti Type 35 de 1926: biplaza descapotable de carreras con ruedas de radios, carrocería azul"
+    "alt": "Ilustración estilo cartel del Bugatti Type 35 de 1926: biplaza descapotable de carreras con ruedas de radios, carrocería azul, con el dorsal 1 en la puerta, rodando por una carretera al atardecer"
   },
   {
     "id": 2,
@@ -25,7 +25,7 @@
     "historial": "Participó en las Mille Miglia de 1933. Conserva el motor de ocho cilindros en línea original.",
     "destacado": false,
     "imagen": "images/vehiculos/alfa-romeo-8c.svg",
-    "alt": "Ilustración de perfil del Alfa Romeo 8C 2300 de 1932: biplaza descapotable de carreras con ruedas de radios, carrocería roja"
+    "alt": "Ilustración estilo cartel del Alfa Romeo 8C 2300 de 1932: biplaza descapotable de carreras con ruedas de radios, carrocería roja, con el dorsal 2 en la puerta, rodando por una carretera al atardecer"
   },
   {
     "id": 3,
@@ -39,7 +39,7 @@
     "historial": "Unidad matching numbers. Primer premio de concurso de elegancia en Madrid en 2019.",
     "destacado": true,
     "imagen": "images/vehiculos/jaguar-e-type.svg",
-    "alt": "Ilustración de perfil del Jaguar E-Type Series 1 de 1962: coupé de líneas redondeadas, carrocería verde británico"
+    "alt": "Ilustración estilo cartel del Jaguar E-Type Series 1 de 1962: coupé de líneas redondeadas, carrocería verde británico, con el dorsal 3 en la puerta, rodando por una carretera al atardecer"
   },
   {
     "id": 4,
@@ -53,7 +53,7 @@
     "historial": "Ha completado seis ediciones de rallies de regularidad en España sin abandonos.",
     "destacado": false,
     "imagen": "images/vehiculos/porsche-356.svg",
-    "alt": "Ilustración de perfil del Porsche 356 B de 1960: coupé de líneas redondeadas, carrocería plateada"
+    "alt": "Ilustración estilo cartel del Porsche 356 B de 1960: coupé de líneas redondeadas, carrocería plateada, con el dorsal 4 en la puerta, rodando por una carretera al atardecer"
   },
   {
     "id": 5,
@@ -67,7 +67,7 @@
     "historial": "Restauración completa en 2015 conservando la tapicería de cuero original.",
     "destacado": true,
     "imagen": "images/vehiculos/mercedes-pagoda.svg",
-    "alt": "Ilustración de perfil del Mercedes-Benz 300 SL Pagoda de 1967: coupé de líneas redondeadas, carrocería blanca"
+    "alt": "Ilustración estilo cartel del Mercedes-Benz 300 SL Pagoda de 1967: coupé de líneas redondeadas, carrocería blanca, con el dorsal 5 en la puerta, rodando por una carretera al atardecer"
   },
   {
     "id": 6,
@@ -81,7 +81,7 @@
     "historial": "Coche familiar desde nuevo. Símbolo del desarrollismo español y favorito del público.",
     "destacado": false,
     "imagen": "images/vehiculos/seat-600.svg",
-    "alt": "Ilustración de perfil del SEAT 600 D de 1966: coupé de líneas redondeadas, carrocería color crema"
+    "alt": "Ilustración estilo cartel del SEAT 600 D de 1966: coupé de líneas redondeadas, carrocería color crema, con el dorsal 6 en la puerta, rodando por una carretera al atardecer"
   },
   {
     "id": 7,
@@ -95,7 +95,7 @@
     "historial": "Réplica fiel de la versión campeona del Mundial de Rallies de 1972, con su decoración original.",
     "destacado": false,
     "imagen": "images/vehiculos/lancia-fulvia.svg",
-    "alt": "Ilustración de perfil del Lancia Fulvia Coupé HF de 1972: berlina de líneas rectas, carrocería roja"
+    "alt": "Ilustración estilo cartel del Lancia Fulvia Coupé HF de 1972: berlina de líneas rectas, carrocería roja, con el dorsal 7 en la puerta, rodando por una carretera al atardecer"
   },
   {
     "id": 8,
@@ -109,6 +109,6 @@
     "historial": "Uno de los primeros turismos turboalimentados de serie. Unidad con historial completo de mantenimiento.",
     "destacado": false,
     "imagen": "images/vehiculos/bmw-2002-turbo.svg",
-    "alt": "Ilustración de perfil del BMW 2002 Turbo de 1974: berlina de líneas rectas, carrocería blanca"
+    "alt": "Ilustración estilo cartel del BMW 2002 Turbo de 1974: berlina de líneas rectas, carrocería blanca, con el dorsal 8 en la puerta, rodando por una carretera al atardecer"
   }
 ]
