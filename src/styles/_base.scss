@@ -1,2 +1,81 @@
-// Punto de entrada de los estilos globales: solo importa parciales.
-@use 'styles/base';
+// ESTILOS BASE - se aplican a toda la web
+// Reset mínimo, tipografía general, foco visible y utilidades.
+
+@use 'variables' as *;
+
+// ---------- Reset mínimo ----------
+// border-box: el padding y el borde se incluyen en el ancho declarado
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $color-ink;
+  background-color: $color-cream;
+}
+
+// ---------- Tipografía ----------
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 $space-md;
+  font-family: $font-heading;
+  line-height: $line-height-heading;
+  color: $color-green;
+}
+
+h1 {
+  font-size: $font-size-2xl;
+}
+
+h2 {
+  font-size: $font-size-xl;
+}
+
+h3 {
+  font-size: $font-size-lg;
+}
+
+p {
+  margin: 0 0 $space-md;
+}
+
+a {
+  color: $color-burgundy;
+}
+
+// Las imágenes nunca se salen de su contenedor (clave en móvil)
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+// ---------- Accesibilidad: foco visible (WCAG 2.4.7) ----------
+// :focus-visible solo se activa al navegar con teclado,
+// no al hacer clic con el ratón.
+:focus-visible {
+  outline: 3px solid $color-gold;
+  outline-offset: 3px;
+}
+
+// ---------- Utilidades ----------
+// Oculta un texto a la vista pero lo deja para lectores de pantalla
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

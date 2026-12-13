@@ -6,7 +6,5 @@ import { Component } from '@angular/core';
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })
-export class Footer {
-  anio = new Date().getFullYear();
-}
+export class Footer {}
 
