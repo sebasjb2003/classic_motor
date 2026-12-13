@@ -1,1 +1,108 @@
-<p>guia-estilo works!</p>
+<div class="guia">
+  <h1>Guía de estilo</h1>
+  <p class="guia__intro">
+    Tokens de diseño y componentes base del sitio. Los valores se leen en vivo de
+    <code>_variables.scss</code>: si cambia un token, esta página cambia con él.
+  </p>
+
+  <!-- ===== Paleta ===== -->
+  <section class="guia__seccion" aria-labelledby="paleta-titulo">
+    <h2 id="paleta-titulo">Paleta cromática</h2>
+    <ul class="paleta">
+      @for (color of colores; track color.clave) {
+        <li class="color">
+          <!-- La clase color__muestra--green pone el fondo y escribe el hex (ver SCSS) -->
+          <span [class]="'color__muestra color__muestra--' + color.clave"></span>
+          <code class="color__variable">{{ color.variable }}</code>
+          <span class="color__uso">{{ color.uso }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- ===== Tipografía ===== -->
+  <section class="guia__seccion" aria-labelledby="tipografia-titulo">
+    <h2 id="tipografia-titulo">Jerarquía tipográfica</h2>
+    <p>Títulos en <strong>Playfair Display</strong> (<code>$font-heading</code>) y texto en
+      <strong>Source Sans 3</strong> (<code>$font-body</code>).</p>
+    <!-- Se usan <p> con clases y no h1-h4 reales para no romper el orden de títulos de la página -->
+    <div class="tipos">
+      <p class="tipos__muestra tipos__muestra--h1">Título H1 · $font-size-2xl / 3xl</p>
+      <p class="tipos__muestra tipos__muestra--h2">Título H2 · $font-size-xl</p>
+      <p class="tipos__muestra tipos__muestra--h3">Título H3 · $font-size-lg</p>
+      <p class="tipos__muestra">Texto de párrafo · $font-size-base. Precisión, elegancia y gasolina con historia.</p>
+      <p class="tipos__muestra tipos__muestra--sm">Texto pequeño · $font-size-sm</p>
+    </div>
+  </section>
+
+  <!-- ===== Espaciados ===== -->
+  <section class="guia__seccion" aria-labelledby="espaciado-titulo">
+    <h2 id="espaciado-titulo">Escala de espaciados</h2>
+    <ul class="espacios">
+      @for (espacio of espaciados; track espacio) {
+        <li class="espacios__fila">
+          <code class="espacios__nombre">$space-{{ espacio }}</code>
+          <span [class]="'espacios__barra espacios__barra--' + espacio"></span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- ===== Botones ===== -->
+  <section class="guia__seccion" aria-labelledby="botones-titulo">
+    <h2 id="botones-titulo">Botones y sus estados</h2>
+    <p>Los botones de la fila "Normal" son reales: pasa el ratón, púlsalos o llega a ellos con
+      <kbd>Tab</kbd>. Las demás filas muestran cada estado de forma fija.</p>
+
+    <div class="estados" role="table" aria-label="Botones por variante y estado">
+      @for (estado of estados; track estado.clave) {
+        <div class="estados__fila" role="row">
+          <span class="estados__nombre" role="rowheader">{{ estado.nombre }}</span>
+          @for (variante of variantes; track variante) {
+            <span [class]="'estados__celda estados__celda--' + variante" role="cell">
+              <button
+                type="button"
+                [class]="'btn btn--' + variante + ' estados__boton--' + estado.clave"
+                [disabled]="estado.clave === 'disabled'"
+                [attr.tabindex]="estado.clave === 'normal' || estado.clave === 'disabled' ? null : -1"
+              >
+                {{ variante }}
+              </button>
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ===== Componentes base ===== -->
+  <section class="guia__seccion" aria-labelledby="componentes-titulo">
+    <h2 id="componentes-titulo">Componentes base</h2>
+
+    <div class="componentes">
+      <div class="componentes__item">
+        <h3>Tarjeta de vehículo</h3>
+        <app-tarjeta-vehiculo [vehiculo]="vehiculoEjemplo" />
+      </div>
+
+      <div class="componentes__item">
+        <h3>Campo de formulario</h3>
+        <div class="campo">
+          <label class="campo__etiqueta" for="demo-normal">Campo normal</label>
+          <input class="campo__control" id="demo-normal" type="text" value="Jaguar" />
+        </div>
+        <div class="campo componentes__separado">
+          <label class="campo__etiqueta" for="demo-error">Campo con error</label>
+          <input class="campo__control campo__control--error" id="demo-error" type="email"
+            value="correo-mal" aria-invalid="true" aria-describedby="demo-error-msg" />
+          <p class="campo__error" id="demo-error-msg">Introduce un correo válido.</p>
+        </div>
+
+        <h3 class="componentes__separado">Aviso</h3>
+        <div class="aviso aviso--exito">
+          <p class="aviso__titulo">¡Inscripción recibida!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

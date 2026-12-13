@@ -1,0 +1,260 @@
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Mapas de tokens: SCSS recorre estos mapas con @each y genera una
+// clase por cada token. Así la guía usa los valores reales de _variables.
+$paleta: (
+  'green': $color-green,
+  'green-dark': $color-green-dark,
+  'burgundy': $color-burgundy,
+  'burgundy-dark': $color-burgundy-dark,
+  'leather': $color-leather,
+  'leather-light': $color-leather-light,
+  'chrome': $color-chrome,
+  'chrome-dark': $color-chrome-dark,
+  'cream': $color-cream,
+  'ink': $color-ink,
+  'gold': $color-gold,
+  'error': $color-error,
+  'success': $color-success,
+);
+
+$espaciados: (
+  'xs': $space-xs,
+  'sm': $space-sm,
+  'md': $space-md,
+  'lg': $space-lg,
+  'xl': $space-xl,
+  '2xl': $space-2xl,
+  '3xl': $space-3xl,
+);
+
+// ---------- Bloque: guia ----------
+.guia {
+  @include contenedor;
+}
+
+.guia__intro {
+  max-width: 45rem;
+}
+
+.guia__seccion {
+  margin-top: $space-2xl;
+  padding-top: $space-xl;
+  border-top: 2px solid $color-chrome;
+}
+
+// ---------- Bloque: paleta ----------
+// Grid automático: tantas columnas de 160px como quepan
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: $space-md;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// ---------- Bloque: color ----------
+.color {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  padding: $space-sm;
+  background-color: $color-white;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+}
+
+.color__muestra {
+  display: flex;
+  align-items: flex-end;
+  height: 80px;
+  padding: $space-xs $space-sm;
+  font-family: monospace;
+  font-size: $font-size-sm;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+}
+
+// Una clase por color: fondo = el token, texto = su valor hexadecimal.
+// Texto blanco o negro según lo claro que sea el color (lightness).
+@each $nombre, $valor in $paleta {
+  .color__muestra--#{$nombre} {
+    background-color: $valor;
+
+    @if color.channel($valor, 'lightness', $space: hsl) > 55% {
+      color: $color-ink;
+    } @else {
+      color: $color-white;
+    }
+
+    &::after {
+      content: '#{$valor}';
+    }
+  }
+}
+
+.color__variable {
+  font-weight: $font-weight-bold;
+}
+
+.color__uso {
+  font-size: $font-size-sm;
+  color: $color-chrome-dark;
+}
+
+// ---------- Bloque: tipos ----------
+.tipos__muestra {
+  margin-bottom: $space-md;
+  padding-bottom: $space-sm;
+  border-bottom: 1px dashed $color-chrome;
+}
+
+.tipos__muestra--h1 {
+  font-family: $font-heading;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-heading;
+  color: $color-green;
+
+  @include from-tablet {
+    font-size: $font-size-3xl;
+  }
+}
+
+.tipos__muestra--h2 {
+  font-family: $font-heading;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-green;
+}
+
+.tipos__muestra--h3 {
+  font-family: $font-heading;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-green;
+}
+
+.tipos__muestra--sm {
+  font-size: $font-size-sm;
+}
+
+// ---------- Bloque: espacios ----------
+.espacios {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.espacios__fila {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  margin-bottom: $space-sm;
+}
+
+.espacios__nombre {
+  width: 6rem;
+}
+
+.espacios__barra {
+  display: flex;
+  align-items: center;
+  height: 1.5rem;
+  background-color: $color-leather;
+  border-radius: $radius-sm;
+
+  // El valor se escribe a la derecha de la barra
+  &::after {
+    padding-left: calc(100% + #{$space-sm});
+    font-size: $font-size-sm;
+    white-space: nowrap;
+  }
+}
+
+@each $nombre, $valor in $espaciados {
+  .espacios__barra--#{$nombre} {
+    width: $valor;
+
+    &::after {
+      content: '#{$valor}';
+    }
+  }
+}
+
+// ---------- Bloque: estados ----------
+// Cada fila: nombre del estado + 3 variantes. Grid de 4 columnas en tablet.
+.estados__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: $space-sm;
+  align-items: center;
+  margin-bottom: $space-sm;
+
+  @include from-tablet {
+    grid-template-columns: 12rem 1fr 1fr 1fr;
+  }
+}
+
+// En móvil el nombre del estado ocupa toda la fila
+.estados__nombre {
+  grid-column: 1 / -1;
+  font-weight: $font-weight-bold;
+
+  @include from-tablet {
+    grid-column: auto;
+  }
+}
+
+.estados__celda {
+  display: flex;
+  justify-content: center;
+  padding: $space-sm;
+  border-radius: $radius-sm;
+}
+
+// El botón "claro" necesita fondo oscuro para verse
+.estados__celda--claro {
+  background-color: $color-green;
+}
+
+// Simulación fija de cada estado (mismos valores que en _botones.scss)
+.estados__boton--hover.btn--primario {
+  background-color: $color-burgundy-dark;
+}
+
+.estados__boton--hover.btn--secundario {
+  color: $color-cream;
+  background-color: $color-green;
+}
+
+.estados__boton--hover.btn--claro {
+  color: $color-green-dark;
+  background-color: $color-cream;
+}
+
+.estados__boton--active {
+  transform: translateY(1px);
+}
+
+.estados__boton--focus {
+  outline: 3px solid $color-gold;
+  outline-offset: 3px;
+}
+
+// ---------- Bloque: componentes ----------
+.componentes {
+  display: grid;
+  gap: $space-xl;
+
+  @include from-tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.componentes__separado {
+  margin-top: $space-lg;
+}
