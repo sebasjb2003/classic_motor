@@ -1,1 +1,60 @@
-<p>inicio works!</p>
+<!-- ===== Banner principal ===== -->
+<section class="banner" aria-labelledby="banner-titulo">
+  <div class="banner__inner">
+    <p class="banner__antetitulo">Classic Motor Club presenta</p>
+    <h1 id="banner-titulo" class="banner__titulo">I Rally &amp; Concentración Histórica Classic Motor</h1>
+    <p class="banner__fecha">
+      <time datetime="2027-04-17">Sábado, 17 de abril de 2027</time> · Circuito del Jarama (Madrid)
+    </p>
+    <p class="banner__texto">
+      Una jornada de regularidad y exhibición para automóviles fabricados antes de 1990.
+      Precisión, elegancia y gasolina con historia.
+    </p>
+    <div class="banner__acciones">
+      <a class="btn btn--primario" routerLink="/inscripcion">Inscribir mi vehículo</a>
+      <a class="btn btn--claro" routerLink="/itinerario">Ver programa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Vehículos destacados ===== -->
+<section class="destacados" aria-labelledby="destacados-titulo">
+  <h2 id="destacados-titulo" class="destacados__titulo">Vehículos destacados</h2>
+  <p class="destacados__intro">Algunas de las joyas que ya han confirmado su participación.</p>
+
+  <ul class="destacados__lista">
+    @for (vehiculo of destacados; track vehiculo.id) {
+      <li class="destacados__item">
+        <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
+      </li>
+    }
+  </ul>
+
+  <a class="btn btn--secundario" routerLink="/catalogo">Ver catálogo completo</a>
+</section>
+
+<!-- ===== Ubicación y punto de encuentro ===== -->
+<section class="ubicacion" aria-labelledby="ubicacion-titulo">
+  <div class="ubicacion__inner">
+    <div class="ubicacion__info">
+      <h2 id="ubicacion-titulo">Punto de encuentro</h2>
+      <address class="ubicacion__direccion">
+        <strong>Circuito del Jarama</strong><br />
+        Ctra. N-I, km 28<br />
+        28703 San Sebastián de los Reyes (Madrid)
+      </address>
+      <p>
+        Recepción de participantes y verificaciones técnicas desde las
+        <time datetime="08:00">8:00 h</time> en el paddock principal.
+      </p>
+    </div>
+
+    <!-- Mapa interactivo de OpenStreetMap. title describe el iframe a los lectores de pantalla -->
+    <iframe
+      class="ubicacion__mapa"
+      title="Mapa del punto de encuentro: Circuito del Jarama, San Sebastián de los Reyes"
+      src="https://www.openstreetmap.org/export/embed.html?bbox=-3.6056%2C40.6070%2C-3.5656%2C40.6270&amp;layer=mapnik&amp;marker=40.6170%2C-3.5856"
+      loading="lazy"
+    ></iframe>
+  </div>
+</section>
