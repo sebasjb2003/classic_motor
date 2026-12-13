@@ -1,19 +1,39 @@
 <!-- ===== Banner principal ===== -->
 <section class="banner" aria-labelledby="banner-titulo">
   <div class="banner__inner">
-    <p class="banner__antetitulo">Classic Motor Club presenta</p>
-    <h1 id="banner-titulo" class="banner__titulo">I Rally &amp; Concentración Histórica Classic Motor</h1>
-    <p class="banner__fecha">
-      <time datetime="2027-04-17">Sábado, 17 de abril de 2027</time> · Circuito del Jarama (Madrid)
-    </p>
-    <p class="banner__texto">
-      Una jornada de regularidad y exhibición para automóviles fabricados antes de 1990.
-      Precisión, elegancia y gasolina con historia.
-    </p>
-    <div class="banner__acciones">
-      <a class="btn btn--primario" routerLink="/inscripcion">Inscribir mi vehículo</a>
-      <a class="btn btn--claro" routerLink="/itinerario">Ver programa</a>
+    <div class="banner__texto">
+      <p class="banner__antetitulo">Classic Motor Club presenta · Edición I</p>
+      <h1 id="banner-titulo" class="banner__titulo">
+        I Rally &amp;
+        <span class="banner__acento">Concentración Histórica</span>
+        Classic Motor
+      </h1>
+      <!-- Fecha con aspecto de billete de entrada -->
+      <p class="banner__billete">
+        <time datetime="2027-04-17">Sábado, 17 de abril de 2027</time>
+        <span class="banner__lugar">Circuito del Jarama · Madrid</span>
+      </p>
+      <p class="banner__descripcion">
+        Una jornada de regularidad y exhibición para automóviles fabricados antes de 1990.
+        Precisión, elegancia y gasolina con historia.
+      </p>
+      <div class="banner__acciones">
+        <a class="btn btn--primario" routerLink="/inscripcion">Inscribir mi vehículo</a>
+        <a class="btn btn--claro" routerLink="/itinerario">Ver programa</a>
+      </div>
     </div>
+
+    <!-- figure: la ilustración enmarcada como un cartel de época -->
+    <figure class="banner__cartel">
+      <img
+        class="banner__imagen"
+        src="images/vehiculos/jaguar-e-type.svg"
+        alt="Cartel del rally: un Jaguar E-Type verde con el dorsal 3 rodando por una carretera al atardecer"
+        width="400"
+        height="240"
+      />
+      <figcaption class="banner__pie">Jaguar E-Type · 1962</figcaption>
+    </figure>
   </div>
 </section>
 
