@@ -1,0 +1,5 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/ClassicMotorFinal/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
