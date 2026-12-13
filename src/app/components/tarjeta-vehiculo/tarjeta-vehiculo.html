@@ -1,0 +1,27 @@
+<!-- article: contenido independiente que tiene sentido por sí solo -->
+<article class="tarjeta">
+  <img
+    class="tarjeta__imagen"
+    [src]="vehiculo().imagen"
+    [alt]="vehiculo().alt"
+    width="400"
+    height="240"
+    loading="lazy"
+  />
+
+  <div class="tarjeta__cuerpo">
+    <p class="tarjeta__categoria">{{ vehiculo().categoria }}</p>
+    <h3 class="tarjeta__titulo">{{ vehiculo().marca }} {{ vehiculo().modelo }}</h3>
+
+    <ul class="tarjeta__datos">
+      <li class="tarjeta__dato">Año: {{ vehiculo().anio }}</li>
+      <li class="tarjeta__dato">Potencia: {{ vehiculo().potencia }} CV</li>
+      <li class="tarjeta__dato">Piloto: {{ vehiculo().piloto }}</li>
+    </ul>
+
+    <a class="btn btn--secundario tarjeta__enlace" [routerLink]="['/catalogo', vehiculo().id]">
+      Ver ficha técnica
+      <span class="visually-hidden">del {{ vehiculo().marca }} {{ vehiculo().modelo }}</span>
+    </a>
+  </div>
+</article>

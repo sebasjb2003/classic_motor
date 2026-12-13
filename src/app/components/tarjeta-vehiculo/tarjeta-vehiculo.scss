@@ -1,0 +1,57 @@
+@use 'variables' as *;
+
+// ---------- Bloque: tarjeta ----------
+// Flex en columna para que el botón quede siempre abajo aunque
+// unas tarjetas tengan más texto que otras.
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: $color-white;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.tarjeta__imagen {
+  width: 100%;
+  border-bottom: 4px solid $color-leather;
+}
+
+.tarjeta__cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: $space-lg;
+}
+
+.tarjeta__categoria {
+  margin-bottom: $space-xs;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $color-leather;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tarjeta__titulo {
+  margin-bottom: $space-sm;
+}
+
+.tarjeta__datos {
+  margin: 0 0 $space-lg;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta__dato {
+  font-size: $font-size-sm;
+  color: $color-chrome-dark;
+}
+
+// margin-top: auto empuja el botón al final de la tarjeta
+.tarjeta__enlace {
+  margin-top: auto;
+  align-self: flex-start;
+}
