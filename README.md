@@ -1,6 +1,6 @@
 # I Rally & Concentración Histórica Classic Motor
 
-Web oficial del I Rally & Concentración Histórica Classic Motor, organizada por Classic Motor Club y validada por Sebastián.
+Web oficial del I Rally & Concentración Histórica Classic Motor, organizada por Classic Motor Club, validada por Sebastián.
 Trabajo evaluable DIW-T1 (DAW · Joyfe).
 
 - **Repositorio:** https://github.com/sebasjb2003/classic_motor
@@ -41,5 +41,8 @@ Trabajo evaluable DIW-T1 (DAW · Joyfe).
   - Revisión visual de todas las páginas a 375px, 768px y 1440px.
   - Revisión del código de cada commit para poder explicarlo y modificarlo.
 
+Declaro que los estilos utilizados en este proyecto han sido apoyados con la ayuda de Anthropic y validados por mí, paso por paso.
+El diseño de la página, con la ayuda de Stitch, herramienta de Google para llevar a cabo de la mejor manera el proyecto.
 ## Créditos
 El mapa del punto de encuentro es de © colaboradores de OpenStreetMap.
+El mapa de etapas se ha desarrollado con la tecnología de Claude Code
