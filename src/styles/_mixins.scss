@@ -25,3 +25,15 @@
     @content;
   }
 }
+
+// Contenedor de sección: centra el contenido y limita su ancho.
+// Se usa en todas las páginas para que tengan los mismos márgenes.
+@mixin contenedor {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $space-2xl $space-md;
+
+  @include from-tablet {
+    padding: $space-3xl $space-xl;
+  }
+}

@@ -1,3 +1,4 @@
 // Punto de entrada de los estilos globales: solo importa parciales.
-// 'base' se encuentra gracias a includePaths: ["src/styles"] en angular.json
+// Se encuentran gracias a includePaths: ["src/styles"] en angular.json
 @use 'base';
+@use 'botones';
