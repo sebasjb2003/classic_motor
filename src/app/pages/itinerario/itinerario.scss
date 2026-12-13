@@ -1,0 +1,130 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ---------- Bloque: itinerario ----------
+.itinerario {
+  @include contenedor;
+}
+
+.itinerario__intro {
+  max-width: 45rem;
+  margin-bottom: $space-xl;
+}
+
+// Grid: columnas apiladas en móvil y tablet, lado a lado en escritorio
+.itinerario__columnas {
+  display: grid;
+  gap: $space-2xl;
+
+  @include from-desktop {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// ---------- Bloque: cronograma ----------
+// La línea vertical es el borde izquierdo de la lista
+.cronograma__lista {
+  margin: 0;
+  padding: 0 0 0 $space-lg;
+  list-style: none;
+  border-left: 3px solid $color-leather;
+}
+
+.cronograma__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: $space-lg;
+
+  // Círculo sobre la línea vertical, a la altura de cada hora
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    left: calc(-#{$space-lg} - 9px);
+    width: 15px;
+    height: 15px;
+    background-color: $color-green;
+    border: 3px solid $color-cream;
+    border-radius: 50%;
+  }
+
+  @include from-tablet {
+    flex-direction: row;
+    gap: $space-lg;
+  }
+}
+
+.cronograma__hora {
+  flex-shrink: 0;
+  width: 4rem;
+  font-family: $font-heading;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-burgundy;
+}
+
+.cronograma__titulo {
+  margin-bottom: $space-xs;
+}
+
+.cronograma__descripcion {
+  margin: 0;
+}
+
+// ---------- Bloque: ruta ----------
+.ruta__figura {
+  margin: 0;
+  padding: $space-md;
+  background-color: $color-white;
+  border: 4px solid $color-chrome;
+  border-radius: $radius-md;
+}
+
+.ruta__mapa {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: $color-cream;
+}
+
+.ruta__linea {
+  fill: none;
+  stroke: $color-green;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.ruta__regreso {
+  stroke: $color-leather;
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+}
+
+.ruta__punto {
+  fill: $color-burgundy;
+  stroke: $color-cream;
+  stroke-width: 3;
+}
+
+.ruta__numero {
+  font-family: $font-body;
+  font-size: 16px;
+  font-weight: $font-weight-bold;
+  text-anchor: middle;
+  fill: $color-cream;
+}
+
+.ruta__nombre {
+  font-family: $font-body;
+  font-size: 17px;
+  font-weight: $font-weight-bold;
+  text-anchor: middle;
+  fill: $color-ink;
+}
+
+.ruta__leyenda {
+  margin-top: $space-sm;
+  font-size: $font-size-sm;
+  color: $color-chrome-dark;
+}

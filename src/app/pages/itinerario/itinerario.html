@@ -1,1 +1,57 @@
-<p>itinerario works!</p>
+<div class="itinerario">
+  <h1>Itinerario y programa oficial</h1>
+  <p class="itinerario__intro">
+    Sábado, 17 de abril de 2027. Un recorrido de 110 km por la sierra norte de Madrid,
+    con salida y llegada en el Circuito del Jarama.
+  </p>
+
+  <div class="itinerario__columnas">
+    <!-- ===== Cronograma ===== -->
+    <section class="cronograma" aria-labelledby="cronograma-titulo">
+      <h2 id="cronograma-titulo">Cronograma de la jornada</h2>
+      <!-- ol: el orden importa (es una secuencia en el tiempo) -->
+      <ol class="cronograma__lista">
+        @for (actividad of programa; track actividad.hora) {
+          <li class="cronograma__item">
+            <time class="cronograma__hora" [attr.datetime]="actividad.hora">{{ actividad.hora }}</time>
+            <div class="cronograma__detalle">
+              <h3 class="cronograma__titulo">{{ actividad.titulo }}</h3>
+              <p class="cronograma__descripcion">{{ actividad.descripcion }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <!-- ===== Mapa de etapas ===== -->
+    <section class="ruta" aria-labelledby="ruta-titulo">
+      <h2 id="ruta-titulo">Mapa de etapas</h2>
+      <figure class="ruta__figura">
+        <!-- SVG dibujado con los datos de "etapas". role="img" + aria-labelledby
+             hacen que el lector de pantalla lea el título y la descripción -->
+        <svg class="ruta__mapa" viewBox="0 0 600 400" role="img" aria-labelledby="mapa-titulo mapa-desc">
+          <title id="mapa-titulo">Mapa esquemático de la ruta del rally</title>
+          <desc id="mapa-desc">
+            Recorrido en cinco etapas: Circuito del Jarama, Talamanca de Jarama, Patones,
+            El Atazar y Torrelaguna, con regreso al circuito.
+          </desc>
+
+          <!-- Trazado: línea continua entre etapas y discontinua de vuelta -->
+          <polyline class="ruta__linea" [attr.points]="puntosRuta" />
+          <line class="ruta__regreso" x1="220" y1="80" x2="100" y2="330" />
+
+          @for (etapa of etapas; track etapa.numero) {
+            <g class="ruta__etapa">
+              <circle class="ruta__punto" [attr.cx]="etapa.x" [attr.cy]="etapa.y" r="16" />
+              <text class="ruta__numero" [attr.x]="etapa.x" [attr.y]="etapa.y + 5">{{ etapa.numero }}</text>
+              <text class="ruta__nombre" [attr.x]="etapa.etiquetaX" [attr.y]="etapa.etiquetaY">{{ etapa.nombre }}</text>
+            </g>
+          }
+        </svg>
+        <figcaption class="ruta__leyenda">
+          Línea continua: tramos de regularidad. Línea discontinua: regreso al circuito.
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+</div>
