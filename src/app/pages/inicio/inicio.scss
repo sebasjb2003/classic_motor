@@ -110,6 +110,8 @@
 
 .banner__imagen {
   width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
   border: 3px solid $color-leather;
 }
 

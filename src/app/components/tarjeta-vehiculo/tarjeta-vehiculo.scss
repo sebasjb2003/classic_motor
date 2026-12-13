@@ -16,6 +16,10 @@
 
 .tarjeta__imagen {
   width: 100%;
+  // Las fotos tienen proporciones distintas: todas se recortan a 5:3
+  // (object-fit: cover rellena el hueco sin deformar la foto)
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
   border-bottom: 4px solid $color-leather;
 }
 
