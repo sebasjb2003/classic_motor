@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Inicio } from './pages/inicio/inicio';
 import { Catalogo } from './pages/catalogo/catalogo';
+import { FichaVehiculo } from './pages/ficha-vehiculo/ficha-vehiculo';
 import { Itinerario } from './pages/itinerario/itinerario';
 import { Inscripcion } from './pages/inscripcion/inscripcion';
 import { GuiaEstilo } from './pages/guia-estilo/guia-estilo';
@@ -11,6 +12,8 @@ import { NoEncontrada } from './pages/no-encontrada/no-encontrada';
 export const routes: Routes = [
   { path: '', component: Inicio, title: 'Inicio | I Rally Classic Motor' },
   { path: 'catalogo', component: Catalogo, title: 'Catálogo | I Rally Classic Motor' },
+  // :id es un parámetro: /catalogo/3 muestra la ficha del vehículo con id 3
+  { path: 'catalogo/:id', component: FichaVehiculo, title: 'Ficha técnica | I Rally Classic Motor' },
   { path: 'itinerario', component: Itinerario, title: 'Itinerario | I Rally Classic Motor' },
   { path: 'inscripcion', component: Inscripcion, title: 'Inscripción | I Rally Classic Motor' },
   { path: 'guia-estilo', component: GuiaEstilo, title: 'Guía de estilo | I Rally Classic Motor' },

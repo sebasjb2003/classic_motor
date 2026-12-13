@@ -1,0 +1,50 @@
+<div class="ficha">
+  <a class="ficha__volver" routerLink="/catalogo">← Volver al catálogo</a>
+
+  <!-- @if guarda el vehículo en "v" para no repetir vehiculo() todo el rato -->
+  @if (vehiculo(); as v) {
+    <article class="ficha__contenido" aria-labelledby="ficha-titulo">
+      <img class="ficha__imagen" [src]="v.imagen" [alt]="v.alt" width="400" height="240" />
+
+      <div class="ficha__info">
+        <p class="ficha__categoria">{{ v.categoria }}</p>
+        <h1 id="ficha-titulo">{{ v.marca }} {{ v.modelo }}</h1>
+
+        <section aria-labelledby="ficha-tecnica">
+          <h2 id="ficha-tecnica">Ficha técnica</h2>
+          <!-- dl: lista de pares "término - valor", la etiqueta semántica correcta -->
+          <dl class="ficha__datos">
+            <div class="ficha__fila">
+              <dt class="ficha__termino">Año</dt>
+              <dd class="ficha__valor">{{ v.anio }}</dd>
+            </div>
+            <div class="ficha__fila">
+              <dt class="ficha__termino">Categoría</dt>
+              <dd class="ficha__valor">{{ v.categoria }}</dd>
+            </div>
+            <div class="ficha__fila">
+              <dt class="ficha__termino">Potencia</dt>
+              <dd class="ficha__valor">{{ v.potencia }} CV</dd>
+            </div>
+            <div class="ficha__fila">
+              <dt class="ficha__termino">País</dt>
+              <dd class="ficha__valor">{{ v.pais }}</dd>
+            </div>
+            <div class="ficha__fila">
+              <dt class="ficha__termino">Piloto</dt>
+              <dd class="ficha__valor">{{ v.piloto }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="ficha-historial">
+          <h2 id="ficha-historial">Historial</h2>
+          <p>{{ v.historial }}</p>
+        </section>
+      </div>
+    </article>
+  } @else {
+    <h1>Vehículo no encontrado</h1>
+    <p>No existe ningún vehículo con ese identificador.</p>
+  }
+</div>

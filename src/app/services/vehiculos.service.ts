@@ -17,4 +17,9 @@ export class VehiculosService {
   obtenerDestacados(): Vehiculo[] {
     return this.vehiculos.filter((vehiculo) => vehiculo.destacado);
   }
+
+  // Devuelve undefined si no existe ningún vehículo con ese id
+  obtenerPorId(id: number): Vehiculo | undefined {
+    return this.vehiculos.find((vehiculo) => vehiculo.id === id);
+  }
 }
