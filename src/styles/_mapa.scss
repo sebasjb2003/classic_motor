@@ -12,12 +12,20 @@
   stroke-linejoin: round;
 }
 
+// Modificador: enlace entre tramos (discontinua y más fina, color cuero)
+.mapa-ruta__linea--enlace {
+  stroke: $color-leather;
+  stroke-width: 4;
+  stroke-dasharray: 8 8;
+}
+
 // Marcador numerado: círculo burdeos con borde crema
 .mapa-ruta__marcador {
   display: grid;
   place-items: center;
-  font-family: $font-heading;
+  font-family: $font-body;
   font-size: $font-size-base;
+  line-height: 1;
   font-weight: $font-weight-bold;
   color: $color-cream;
   background-color: $color-burgundy;

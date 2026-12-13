@@ -1,5 +1,8 @@
 // Punto de entrada de los estilos globales: solo importa parciales.
 // Se encuentran gracias a includePaths: ["src/styles"] en angular.json
+// CSS propio de Leaflet (mapa del itinerario). Va primero para que
+// nuestros estilos de _mapa.scss puedan sobrescribirlo.
+@use 'leaflet/dist/leaflet';
 @use 'base';
 @use 'botones';
 @use 'formularios';

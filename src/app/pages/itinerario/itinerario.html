@@ -5,7 +5,7 @@
     <span class="encabezado__adorno" aria-hidden="true"></span>
   </header>
   <p class="itinerario__intro">
-    Sábado, 17 de abril de 2027. Un recorrido de 125 km por la sierra norte de Madrid,
+    Sábado, 17 de abril de 2027. Un recorrido de 123 km por la sierra norte de Madrid,
     con salida y llegada en el Circuito del Jarama.
   </p>
 
@@ -34,6 +34,12 @@
 
       <!-- Aquí Leaflet dibuja el mapa interactivo (ver crearMapa() en itinerario.ts) -->
       <div #mapa class="ruta__mapa" role="region" aria-label="Mapa interactivo de la ruta del rally"></div>
+
+      <!-- Leyenda de los dos tipos de línea -->
+      <ul class="ruta__leyenda">
+        <li class="ruta__clave"><span class="ruta__muestra" aria-hidden="true"></span> Tramo de regularidad</li>
+        <li class="ruta__clave"><span class="ruta__muestra ruta__muestra--enlace" aria-hidden="true"></span> Enlace (sin cronometrar)</li>
+      </ul>
 
       <!-- Alternativa con teclado y lector de pantalla: cada botón lleva el mapa a su etapa -->
       <ol class="ruta__etapas">

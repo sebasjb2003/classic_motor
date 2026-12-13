@@ -95,6 +95,33 @@
   }
 }
 
+// ---------- Leyenda ----------
+.ruta__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs $space-lg;
+  margin: $space-sm 0 0;
+  padding: 0;
+  font-size: $font-size-sm;
+  list-style: none;
+}
+
+.ruta__clave {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+// Trocito de línea igual que en el mapa
+.ruta__muestra {
+  width: 2rem;
+  border-top: 5px solid $color-green;
+}
+
+.ruta__muestra--enlace {
+  border-top: 4px dashed $color-leather;
+}
+
 // Grid de botones: 1 columna en móvil, 2 en tablet
 .ruta__etapas {
   display: grid;
