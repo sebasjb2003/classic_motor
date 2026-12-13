@@ -1,0 +1,33 @@
+// MAPA DE LA RUTA (Leaflet) - estilos globales
+// Leaflet crea sus elementos por JavaScript, fuera de la plantilla del
+// componente, así que los estilos del componente no les llegan: van aquí.
+
+@use 'variables' as *;
+
+// Línea del recorrido (es un <path> SVG: se pinta con stroke)
+.mapa-ruta__linea {
+  stroke: $color-green;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Marcador numerado: círculo burdeos con borde crema
+.mapa-ruta__marcador {
+  display: grid;
+  place-items: center;
+  font-family: $font-heading;
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-cream;
+  background-color: $color-burgundy;
+  border: 3px solid $color-cream;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba($color-ink, 0.5);
+}
+
+// Ventana emergente con la tipografía del sitio
+.leaflet-popup-content {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+}
