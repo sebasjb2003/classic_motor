@@ -1,1 +1,61 @@
-<p>catalogo works!</p>
+<section class="catalogo" aria-labelledby="catalogo-titulo">
+  <h1 id="catalogo-titulo">Catálogo de vehículos</h1>
+  <p class="catalogo__intro">
+    Consulta los automóviles inscritos. Filtra por nombre o por categoría según su época de fabricación.
+  </p>
+
+  <!-- ===== Filtros ===== -->
+  <!-- #buscador y #selector son referencias a los elementos: se lee su .value -->
+  <form class="filtros" role="search" (submit)="$event.preventDefault()">
+    <div class="filtros__campo">
+      <label class="filtros__etiqueta" for="filtro-texto">Buscar por marca o modelo</label>
+      <input
+        #buscador
+        id="filtro-texto"
+        class="filtros__control"
+        type="search"
+        placeholder="Ej.: Jaguar"
+        [value]="busqueda()"
+        (input)="busqueda.set(buscador.value)"
+      />
+    </div>
+
+    <div class="filtros__campo">
+      <label class="filtros__etiqueta" for="filtro-categoria">Categoría</label>
+      <select
+        #selector
+        id="filtro-categoria"
+        class="filtros__control"
+        [value]="categoria()"
+        (change)="categoria.set(selector.value)"
+      >
+        <option value="">Todas</option>
+        @for (opcion of categorias; track opcion) {
+          <option [value]="opcion">{{ opcion }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="btn btn--secundario filtros__limpiar" type="button" (click)="limpiarFiltros()">
+      Limpiar filtros
+    </button>
+  </form>
+
+  <!-- aria-live: el lector de pantalla anuncia el número al cambiar -->
+  <p class="catalogo__resultados" aria-live="polite">
+    {{ vehiculosFiltrados().length }} vehículo(s) encontrado(s)
+  </p>
+
+  <!-- ===== Listado ===== -->
+  @if (vehiculosFiltrados().length > 0) {
+    <ul class="catalogo__lista">
+      @for (vehiculo of vehiculosFiltrados(); track vehiculo.id) {
+        <li class="catalogo__item">
+          <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="catalogo__vacio">No hay vehículos que coincidan con la búsqueda.</p>
+  }
+</section>

@@ -1,0 +1,80 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ---------- Bloque: catalogo ----------
+.catalogo {
+  @include contenedor;
+}
+
+.catalogo__intro {
+  max-width: 45rem;
+}
+
+.catalogo__resultados {
+  font-weight: $font-weight-bold;
+  color: $color-chrome-dark;
+}
+
+// Grid: 1 columna móvil, 2 tablet, 3 escritorio
+.catalogo__lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include from-desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.catalogo__vacio {
+  padding: $space-xl;
+  text-align: center;
+  background-color: $color-white;
+  border: 1px dashed $color-chrome-dark;
+  border-radius: $radius-md;
+}
+
+// ---------- Bloque: filtros ----------
+// Flex: en móvil uno debajo de otro, en tablet en fila
+.filtros {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  margin: $space-xl 0 $space-lg;
+  padding: $space-lg;
+  background-color: $color-white;
+  border-left: 6px solid $color-green;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+
+  @include from-tablet {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.filtros__campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: $space-xs;
+}
+
+.filtros__etiqueta {
+  font-weight: $font-weight-bold;
+}
+
+.filtros__control {
+  padding: $space-sm;
+  font: inherit;
+  background-color: $color-cream;
+  border: 2px solid $color-chrome-dark;
+  border-radius: $radius-sm;
+}
