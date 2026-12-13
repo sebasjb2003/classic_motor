@@ -1,1 +1,114 @@
-<p>inscripcion works!</p>
+<div class="inscripcion">
+  <h1>Inscripción</h1>
+  <p class="inscripcion__intro">
+    Rellena los datos del piloto y del vehículo. Los campos marcados con <span aria-hidden="true">*</span>
+    <span class="visually-hidden">asterisco</span> son obligatorios.
+  </p>
+
+  @if (enviado()) {
+    <!-- role="status": el lector de pantalla anuncia el mensaje -->
+    <div class="aviso aviso--exito" role="status">
+      <h2 class="aviso__titulo">¡Inscripción recibida!</h2>
+      <p>Te enviaremos la confirmación y el reglamento por correo electrónico.</p>
+      <button class="btn btn--secundario" type="button" (click)="nuevaInscripcion()">Inscribir otro vehículo</button>
+    </div>
+  } @else {
+    <!-- novalidate: desactiva los avisos del navegador, validamos con Angular -->
+    <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+      <!-- fieldset + legend agrupan campos relacionados -->
+      <fieldset class="formulario__grupo">
+        <legend class="formulario__leyenda">Datos del piloto</legend>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="nombre">Nombre y apellidos *</label>
+          <input class="campo__control" [class.campo__control--error]="campoInvalido('nombre')"
+            id="nombre" type="text" formControlName="nombre" autocomplete="name"
+            [attr.aria-invalid]="campoInvalido('nombre')" aria-describedby="nombre-error" />
+          @if (campoInvalido('nombre')) {
+            <p class="campo__error" id="nombre-error">Escribe tu nombre (mínimo 3 caracteres).</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="email">Correo electrónico *</label>
+          <input class="campo__control" [class.campo__control--error]="campoInvalido('email')"
+            id="email" type="email" formControlName="email" autocomplete="email"
+            [attr.aria-invalid]="campoInvalido('email')" aria-describedby="email-error" />
+          @if (campoInvalido('email')) {
+            <p class="campo__error" id="email-error">Introduce un correo válido, por ejemplo nombre&#64;correo.es.</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="telefono">Teléfono *</label>
+          <input class="campo__control" [class.campo__control--error]="campoInvalido('telefono')"
+            id="telefono" type="tel" formControlName="telefono" autocomplete="tel" inputmode="numeric"
+            [attr.aria-invalid]="campoInvalido('telefono')" aria-describedby="telefono-error" />
+          @if (campoInvalido('telefono')) {
+            <p class="campo__error" id="telefono-error">Debe tener 9 cifras y empezar por 6, 7, 8 o 9.</p>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="formulario__grupo">
+        <legend class="formulario__leyenda">Datos del vehículo</legend>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="marca">Marca *</label>
+          <input class="campo__control" [class.campo__control--error]="campoInvalido('marca')"
+            id="marca" type="text" formControlName="marca"
+            [attr.aria-invalid]="campoInvalido('marca')" aria-describedby="marca-error" />
+          @if (campoInvalido('marca')) {
+            <p class="campo__error" id="marca-error">Indica la marca del vehículo.</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="modelo">Modelo *</label>
+          <input class="campo__control" [class.campo__control--error]="campoInvalido('modelo')"
+            id="modelo" type="text" formControlName="modelo"
+            [attr.aria-invalid]="campoInvalido('modelo')" aria-describedby="modelo-error" />
+          @if (campoInvalido('modelo')) {
+            <p class="campo__error" id="modelo-error">Indica el modelo del vehículo.</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="anio">Año de fabricación *</label>
+          <input class="campo__control" [class.campo__control--error]="campoInvalido('anio')"
+            id="anio" type="number" formControlName="anio" min="1900" max="1990"
+            [attr.aria-invalid]="campoInvalido('anio')" aria-describedby="anio-error" />
+          @if (campoInvalido('anio')) {
+            <p class="campo__error" id="anio-error">Solo se admiten vehículos fabricados entre 1900 y 1990.</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="categoria">Categoría *</label>
+          <select class="campo__control" [class.campo__control--error]="campoInvalido('categoria')"
+            id="categoria" formControlName="categoria"
+            [attr.aria-invalid]="campoInvalido('categoria')" aria-describedby="categoria-error">
+            <option value="">Elige una categoría</option>
+            @for (opcion of categorias; track opcion) {
+              <option [value]="opcion">{{ opcion }}</option>
+            }
+          </select>
+          @if (campoInvalido('categoria')) {
+            <p class="campo__error" id="categoria-error">Elige una categoría.</p>
+          }
+        </div>
+      </fieldset>
+
+      <div class="campo campo--checkbox">
+        <input class="campo__checkbox" id="reglamento" type="checkbox" formControlName="reglamento"
+          [attr.aria-invalid]="campoInvalido('reglamento')" aria-describedby="reglamento-error" />
+        <label for="reglamento">He leído y acepto el reglamento del rally *</label>
+        @if (campoInvalido('reglamento')) {
+          <p class="campo__error" id="reglamento-error">Debes aceptar el reglamento para inscribirte.</p>
+        }
+      </div>
+
+      <button class="btn btn--primario formulario__enviar" type="submit">Enviar inscripción</button>
+    </form>
+  }
+</div>

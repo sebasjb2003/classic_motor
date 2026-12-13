@@ -1,0 +1,115 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ---------- Bloque: inscripcion ----------
+.inscripcion {
+  @include contenedor;
+  max-width: 50rem;
+}
+
+// ---------- Bloque: formulario ----------
+.formulario {
+  padding: $space-lg;
+  background-color: $color-white;
+  border-top: 6px solid $color-burgundy;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+
+  @include from-tablet {
+    padding: $space-xl;
+  }
+}
+
+// Grid: 1 columna en móvil, 2 columnas de campos en tablet
+.formulario__grupo {
+  display: grid;
+  gap: $space-md;
+  margin: 0 0 $space-xl;
+  padding: $space-lg $space-md;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+
+  @include from-tablet {
+    grid-template-columns: 1fr 1fr;
+    padding: $space-lg;
+  }
+}
+
+.formulario__leyenda {
+  padding: 0 $space-sm;
+  font-family: $font-heading;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-green;
+}
+
+.formulario__enviar {
+  width: 100%;
+  margin-top: $space-lg;
+
+  @include from-tablet {
+    width: auto;
+  }
+}
+
+// ---------- Bloque: campo ----------
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.campo__etiqueta {
+  font-weight: $font-weight-bold;
+}
+
+.campo__control {
+  padding: $space-sm;
+  font: inherit;
+  background-color: $color-cream;
+  border: 2px solid $color-chrome-dark;
+  border-radius: $radius-sm;
+}
+
+// Modificador: campo con error (borde rojo)
+.campo__control--error {
+  border-color: $color-error;
+}
+
+.campo__error {
+  width: 100%; // en el checkbox, fuerza el error a su propia línea
+  margin: 0;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $color-error;
+}
+
+// Modificador: checkbox y su texto en la misma línea
+.campo--checkbox {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.campo__checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: $color-green;
+}
+
+// ---------- Bloque: aviso ----------
+.aviso {
+  padding: $space-xl;
+  border-radius: $radius-md;
+}
+
+// Modificador: mensaje de éxito (verde)
+.aviso--exito {
+  background-color: rgba($color-success, 0.1);
+  border: 2px solid $color-success;
+}
+
+.aviso__titulo {
+  color: $color-success;
+}
