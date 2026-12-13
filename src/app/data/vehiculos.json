@@ -10,8 +10,8 @@
     "piloto": "Marta Ibáñez",
     "historial": "Ganador de la Targa Florio en 1926. Restaurado con piezas originales y en manos de la misma familia desde 1958.",
     "destacado": true,
-    "imagen": "images/vehiculos/bugatti-type-35.jpg",
-    "alt": "Bugatti Type 35 azul francés de 1926, biplaza descapotable con ruedas de radios de aluminio"
+    "imagen": "images/vehiculos/bugatti-type-35.svg",
+    "alt": "Ilustración de perfil del Bugatti Type 35 de 1926: biplaza descapotable de carreras con ruedas de radios, carrocería azul"
   },
   {
     "id": 2,
@@ -24,8 +24,8 @@
     "piloto": "Lorenzo Gil",
     "historial": "Participó en las Mille Miglia de 1933. Conserva el motor de ocho cilindros en línea original.",
     "destacado": false,
-    "imagen": "images/vehiculos/alfa-romeo-8c.jpg",
-    "alt": "Alfa Romeo 8C 2300 rojo de 1932 con capó largo y faros redondos cromados"
+    "imagen": "images/vehiculos/alfa-romeo-8c.svg",
+    "alt": "Ilustración de perfil del Alfa Romeo 8C 2300 de 1932: biplaza descapotable de carreras con ruedas de radios, carrocería roja"
   },
   {
     "id": 3,
@@ -38,8 +38,8 @@
     "piloto": "Elena Robles",
     "historial": "Unidad matching numbers. Primer premio de concurso de elegancia en Madrid en 2019.",
     "destacado": true,
-    "imagen": "images/vehiculos/jaguar-e-type.jpg",
-    "alt": "Jaguar E-Type Series 1 verde británico de 1962 visto de perfil, con capó alargado"
+    "imagen": "images/vehiculos/jaguar-e-type.svg",
+    "alt": "Ilustración de perfil del Jaguar E-Type Series 1 de 1962: coupé de líneas redondeadas, carrocería verde británico"
   },
   {
     "id": 4,
@@ -52,8 +52,8 @@
     "piloto": "Javier Montes",
     "historial": "Ha completado seis ediciones de rallies de regularidad en España sin abandonos.",
     "destacado": false,
-    "imagen": "images/vehiculos/porsche-356.jpg",
-    "alt": "Porsche 356 B plateado de 1960, coupé de líneas redondeadas"
+    "imagen": "images/vehiculos/porsche-356.svg",
+    "alt": "Ilustración de perfil del Porsche 356 B de 1960: coupé de líneas redondeadas, carrocería plateada"
   },
   {
     "id": 5,
@@ -66,8 +66,8 @@
     "piloto": "Carmen Vidal",
     "historial": "Restauración completa en 2015 conservando la tapicería de cuero original.",
     "destacado": true,
-    "imagen": "images/vehiculos/mercedes-pagoda.jpg",
-    "alt": "Mercedes-Benz 300 SL Pagoda blanco de 1967 con techo rígido de perfil cóncavo"
+    "imagen": "images/vehiculos/mercedes-pagoda.svg",
+    "alt": "Ilustración de perfil del Mercedes-Benz 300 SL Pagoda de 1967: coupé de líneas redondeadas, carrocería blanca"
   },
   {
     "id": 6,
@@ -80,8 +80,8 @@
     "piloto": "Antonio Ruiz",
     "historial": "Coche familiar desde nuevo. Símbolo del desarrollismo español y favorito del público.",
     "destacado": false,
-    "imagen": "images/vehiculos/seat-600.jpg",
-    "alt": "SEAT 600 D color crema de 1966, utilitario pequeño de dos puertas"
+    "imagen": "images/vehiculos/seat-600.svg",
+    "alt": "Ilustración de perfil del SEAT 600 D de 1966: coupé de líneas redondeadas, carrocería color crema"
   },
   {
     "id": 7,
@@ -94,8 +94,8 @@
     "piloto": "Sergio Navarro",
     "historial": "Réplica fiel de la versión campeona del Mundial de Rallies de 1972, con su decoración original.",
     "destacado": false,
-    "imagen": "images/vehiculos/lancia-fulvia.jpg",
-    "alt": "Lancia Fulvia Coupé HF rojo de 1972 con capó negro mate y faros auxiliares"
+    "imagen": "images/vehiculos/lancia-fulvia.svg",
+    "alt": "Ilustración de perfil del Lancia Fulvia Coupé HF de 1972: berlina de líneas rectas, carrocería roja"
   },
   {
     "id": 8,
@@ -108,7 +108,7 @@
     "piloto": "Lucía Ferrer",
     "historial": "Uno de los primeros turismos turboalimentados de serie. Unidad con historial completo de mantenimiento.",
     "destacado": false,
-    "imagen": "images/vehiculos/bmw-2002-turbo.jpg",
-    "alt": "BMW 2002 Turbo blanco de 1974 con franjas tricolores laterales"
+    "imagen": "images/vehiculos/bmw-2002-turbo.svg",
+    "alt": "Ilustración de perfil del BMW 2002 Turbo de 1974: berlina de líneas rectas, carrocería blanca"
   }
 ]
