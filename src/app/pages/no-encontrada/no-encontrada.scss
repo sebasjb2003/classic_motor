@@ -1,0 +1,17 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ---------- Bloque: error404 ----------
+.error404 {
+  @include contenedor;
+  text-align: center;
+}
+
+.error404__codigo {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 6rem;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+  color: $color-leather;
+}
