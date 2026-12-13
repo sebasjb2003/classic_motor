@@ -31,7 +31,13 @@
 @mixin contenedor {
   max-width: $container-max-width;
   margin: 0 auto;
-  padding: $space-2xl $space-md;
+  // Base: móviles muy estrechos (menos de 375px), margen lateral mínimo
+  padding: $space-2xl $space-sm;
+
+  // Desde 375px: móvil estándar, algo más de aire a los lados
+  @include from-mobile {
+    padding: $space-2xl $space-md;
+  }
 
   @include from-tablet {
     padding: $space-3xl $space-xl;
