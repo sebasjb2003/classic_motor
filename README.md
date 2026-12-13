@@ -42,6 +42,4 @@ Trabajo evaluable DIW-T1 (DAW · Joyfe).
   - Revisión del código de cada commit para poder explicarlo y modificarlo.
 
 ## Créditos
-
-Las ilustraciones de los vehículos son dibujos SVG propios creados para este proyecto.
 El mapa del punto de encuentro es de © colaboradores de OpenStreetMap.
