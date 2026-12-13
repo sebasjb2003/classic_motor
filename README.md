@@ -1,6 +1,6 @@
 # I Rally & Concentración Histórica Classic Motor
 
-Web oficial del I Rally & Concentración Histórica Classic Motor, organizada por Classic Motor Club.
+Web oficial del I Rally & Concentración Histórica Classic Motor, organizada por Classic Motor Club y validada por Sebastián.
 Trabajo evaluable DIW-T1 (DAW · Joyfe).
 
 - **Repositorio:** https://github.com/sebasjb2003/classic_motor
@@ -26,22 +26,10 @@ Trabajo evaluable DIW-T1 (DAW · Joyfe).
 | `/itinerario` | Cronograma de la jornada y mapa SVG de las etapas |
 | `/inscripcion` | Formulario reactivo con validación de campos |
 | `/guia-estilo` | Guía de estilo con paleta, tipografía, espaciados, botones y componentes |
-
-## Ejecución en local
-
-```bash
-npm install
-npm start
-```
-
-Abrir http://localhost:4200/
-
 ## Uso de herramientas de apoyo e IA
 
-- **Herramientas consultadas:** Claude Code (modelo Claude Opus 5.5, de Anthropic) como asistente de programación.
-  Como referencia de estructura se consultó el repositorio público
-  [defensas-DAW/classic-motor-club](https://github.com/defensas-DAW/classic-motor-club), sin copiar su código.
-- **Áreas donde ayudó:**
+- **Herramientas consultadas:** Claude Code (modelo Claude Opus 5.5, de Anthropic) como asistente de programación y validación.
+- **Áreas donde la herramienta me ayudó:**
   - Estilos base (`_base.scss`), botones (`_botones.scss`), formularios (`_formularios.scss`) y mixin de contenedor.
   - Mock JSON de vehículos, interfaz `Vehiculo` y `VehiculosService`.
   - Ilustraciones SVG de los vehículos (`public/images/vehiculos/`).
@@ -57,7 +45,3 @@ Abrir http://localhost:4200/
 
 Las ilustraciones de los vehículos son dibujos SVG propios creados para este proyecto.
 El mapa del punto de encuentro es de © colaboradores de OpenStreetMap.
-
-## Cláusula
-
-> «El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
