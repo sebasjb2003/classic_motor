@@ -189,8 +189,9 @@ $espaciados: (
 // Cada fila: nombre del estado + 3 variantes. Grid de 4 columnas en tablet.
 .estados__fila {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: $space-sm;
+  // minmax(0, 1fr): las columnas pueden encoger por debajo de su contenido
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-xs;
   align-items: center;
   margin-bottom: $space-sm;
 
@@ -212,13 +213,28 @@ $espaciados: (
 .estados__celda {
   display: flex;
   justify-content: center;
-  padding: $space-sm;
+  padding: $space-xs;
   border-radius: $radius-sm;
+
+  @include from-tablet {
+    padding: $space-sm;
+  }
 }
 
 // El botón "claro" necesita fondo oscuro para verse
 .estados__celda--claro {
   background-color: $color-green;
+}
+
+// En móvil caben 3 botones por fila solo si son más compactos
+.estados__boton {
+  padding: $space-xs $space-sm;
+  font-size: $font-size-sm;
+
+  @include from-tablet {
+    padding: $space-sm $space-lg;
+    font-size: $font-size-base;
+  }
 }
 
 // Simulación fija de cada estado (mismos valores que en _botones.scss)
